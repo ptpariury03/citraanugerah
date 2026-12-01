@@ -56,3 +56,25 @@ footer{padding-bottom:26px}.footer-main{display:flex;justify-content:space-betwe
   .client-name:nth-child(even){padding-left:14px}
   .client-name strong{font-size:12px}
 }
+
+
+/* Slower, more cinematic opening */
+.opening{transition:transform 1.65s cubic-bezier(.77,0,.18,1),opacity 1.3s ease}
+.opening-out{transform:translateY(-101%);opacity:.98}
+.opening-inner{animation:opening-in 1.35s cubic-bezier(.2,.7,.2,1) both}
+.opening-logo{animation:logo-arrive 1.65s cubic-bezier(.2,.75,.2,1) both}
+.opening-kicker{animation-delay:.75s}
+.opening-line{animation-delay:.8s;animation-duration:1.15s}
+.opening-caption{animation-delay:1.15s;animation-duration:1s}
+
+/* Project viewer: smoother entrance and a deliberate dismiss */
+.project-overlay{animation:overlay-in .65s cubic-bezier(.2,.7,.2,1) both}
+.project-panel{animation:panel-in 1s cubic-bezier(.2,.75,.2,1) both}
+.project-overlay-closing{animation:overlay-out .62s ease both;pointer-events:none}
+.project-overlay-closing .project-panel{animation:panel-out .62s cubic-bezier(.65,0,.3,1) both}
+@keyframes overlay-out{to{opacity:0}}
+@keyframes panel-out{to{opacity:0;transform:translateY(28px) scale(.99)}}
+.project-panel-top{touch-action:pan-y;cursor:default}
+@media(prefers-reduced-motion:reduce){
+  .opening,.opening-inner,.opening-logo,.project-overlay,.project-panel,.project-overlay-closing,.project-overlay-closing .project-panel{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

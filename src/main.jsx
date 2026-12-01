@@ -4,42 +4,119 @@ import './styles.css'
 
 const base = import.meta.env.BASE_URL
 
-// Replace these filenames with your own image filenames whenever you're ready.
+// Each folder is one build project. Add future projects here.
 const projects = [
-  { id: '01', name: 'Living Room', type: 'Residential', image: 'living-room.jpg', shape: 'wide' },
-  { id: '02', name: 'Kitchen', type: 'Residential', image: 'kitchen.jpg', shape: 'tall' },
-  { id: '03', name: 'Main Bedroom', type: 'Residential', image: 'main-bedroom.jpg', shape: 'wide' },
-  { id: '04', name: 'Children’s Room', type: 'Residential', image: 'kamar-anak.jpg', shape: 'tall' },
-  { id: '05', name: 'Bathroom', type: 'Residential', image: 'bathroom.jpg', shape: 'wide' },
+  {
+    id: '01',
+    title: 'Private Residence',
+    category: 'RESIDENTIAL',
+    year: '2026',
+    location: 'INDONESIA',
+    cover: 'project1/living-room.jpg',
+    description: 'A complete residential interior, brought together through a considered approach to space, material and everyday living.',
+    images: [
+      { src: 'project1/living-room.jpg', label: 'Living room' },
+      { src: 'project1/kitchen.jpg', label: 'Kitchen' },
+      { src: 'project1/main-bedroom.jpg', label: 'Main bedroom' },
+      { src: 'project1/kamar-anak.jpg', label: 'Children’s room' },
+      { src: 'project1/bathroom.jpg', label: 'Bathroom' },
+    ],
+  },
+  {
+    id: '02',
+    title: 'Project 02',
+    category: 'INTERIOR DESIGN & BUILD',
+    year: '2026',
+    location: 'INDONESIA',
+    cover: 'project-02/2-1.webp',
+    description: 'A closer look at the spaces, details and material choices behind this project.',
+    images: [
+      { src: 'project-02/2-1.webp', label: 'View 01' },
+      { src: 'project-02/2-2.webp', label: 'View 02' },
+      { src: 'project-02/2-3.webp', label: 'View 03' },
+      { src: 'project-02/2-4.webp', label: 'View 04' },
+    ],
+  },
+  {
+    id: '03',
+    title: 'Project 03',
+    category: 'INTERIOR DESIGN & BUILD',
+    year: '2026',
+    location: 'INDONESIA',
+    cover: 'project-03/3-1.webp',
+    description: 'A closer look at the spaces, details and material choices behind this project.',
+    images: [
+      { src: 'project-03/3-1.webp', label: 'View 01' },
+      { src: 'project-03/3-2.webp', label: 'View 02' },
+      { src: 'project-03/3-3.webp', label: 'View 03' },
+      { src: 'project-03/3-4.webp', label: 'View 04' },
+    ],
+  },
 ]
 
 function App() {
-  const [active, setActive] = useState(null)
+  const [activeProject, setActiveProject] = useState(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [logoReady, setLogoReady] = useState(true)
+  const [introDone, setIntroDone] = useState(false)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntroDone(true), 1050)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   useEffect(() => {
     const onKey = (event) => {
-      if (event.key === 'Escape') setActive(null)
-      if (event.key === 'ArrowRight' && active !== null) setActive((active + 1) % projects.length)
-      if (event.key === 'ArrowLeft' && active !== null) setActive((active - 1 + projects.length) % projects.length)
+      if (event.key === 'Escape') setActiveProject(null)
+      if (activeProject !== null && event.key === 'ArrowRight') {
+        setActiveProject((activeProject + 1) % projects.length)
+      }
+      if (activeProject !== null && event.key === 'ArrowLeft') {
+        setActiveProject((activeProject - 1 + projects.length) % projects.length)
+      }
     }
     window.addEventListener('keydown', onKey)
-    document.body.style.overflow = active !== null ? 'hidden' : ''
+    document.body.style.overflow = activeProject !== null ? 'hidden' : ''
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [active])
+  }, [activeProject])
+
+  useEffect(() => {
+    const nodes = document.querySelectorAll('[data-reveal]')
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach((node) => node.classList.add('is-visible'))
+      return
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12 })
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
 
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <>
+      <div className={introDone ? 'opening opening-out' : 'opening'} aria-hidden="true">
+        <div className="opening-inner">
+          <span className="opening-kicker">INTERIOR DESIGN & BUILD</span>
+          <span className="opening-name">CITRA ANUGERAH</span>
+          <span className="opening-line" />
+        </div>
+      </div>
+
       <header className="header">
         <a className="brand" href="#top" aria-label="Citra Anugerah home">
-          {logoReady && <img className="brand-logo" src={`${base}logo.svg`} alt="Citra Anugerah" onError={() => setLogoReady(false)} />}
-          {!logoReady && <span className="brand-fallback"><b>CA.</b><small>CITRA ANUGERAH</small></span>}
+          {logoReady && <img className="brand-logo" src={`${base}images/logo.svg`} alt="Citra Anugerah" onError={() => setLogoReady(false)} />}
+          {!logoReady && <span className="brand-fallback">CA.</span>}
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? 'CLOSE −' : 'MENU +'}</button>
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
@@ -50,25 +127,36 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="intro">
-          <div className="intro-meta"><span>INTERIOR DESIGN & BUILD</span><span>INDONESIA · EST. —</span></div>
-          <h1>Spaces, <span>considered.</span></h1>
-          <div className="intro-bottom">
-            <p>A selection of spaces by Citra Anugerah.</p>
-            <a href="#work" className="scroll-link">SCROLL TO EXPLORE <span>↓</span></a>
+        <section className="hero">
+          <div className="hero-meta"><span>INDEPENDENT INTERIOR DESIGN & BUILD</span><span>INDONESIA · EST. —</span></div>
+          <div className="hero-title-wrap">
+            <p className="hero-index">SPACES SHAPED AROUND LIVING</p>
+            <h1>Making room<br /><em>for living.</em></h1>
+          </div>
+          <div className="hero-bottom">
+            <p>Thoughtful interiors.<br />Considered down to the detail.</p>
+            <a href="#work" className="scroll-cue"><span className="scroll-dot" /> SCROLL TO EXPLORE</a>
+          </div>
+          <div className="hero-image" data-reveal>
+            <img src={`${base}images/project1/living-room.jpg`} alt="Citra Anugerah residential interior" fetchPriority="high" />
+            <span>SELECTED WORK — 2026</span>
           </div>
         </section>
 
         <section className="work" id="work">
-          <div className="section-line"><span>SELECTED WORK</span><span>01 — 05</span></div>
+          <div className="section-line"><span>SELECTED PROJECTS</span><span>0{projects.length} PROJECTS</span></div>
           <div className="project-grid">
             {projects.map((project, index) => (
-              <button className={`project project-${project.shape}`} key={project.id} onClick={() => setActive(index)} aria-label={`View ${project.name}`}>
+              <button className={`project project-${index + 1}`} key={project.id} onClick={() => setActiveProject(index)} data-reveal>
                 <div className="project-image-wrap">
-                  <img src={`${base}images/${project.image}`} alt={project.name} loading={index === 0 ? 'eager' : 'lazy'} />
-                  <span className="view-mark">↗</span>
+                  <img src={`${base}images/${project.cover}`} alt={project.title} loading="lazy" decoding="async" />
+                  <span className="project-open">EXPLORE PROJECT <b>↗</b></span>
+                  <span className="project-number">{project.id}</span>
                 </div>
-                <div className="project-caption"><span>{project.name}</span><span>{project.id} / {project.type}</span></div>
+                <div className="project-caption">
+                  <span className="project-name">{project.title}</span>
+                  <span>{project.category} · {project.year}</span>
+                </div>
               </button>
             ))}
           </div>
@@ -76,34 +164,58 @@ function App() {
 
         <section className="studio" id="studio">
           <div className="section-line"><span>THE STUDIO</span><span>02</span></div>
-          <div className="studio-content">
-            <h2>Designing for<br />the way we live.</h2>
+          <div className="studio-content" data-reveal>
+            <h2>Spaces that<br /><em>feel like yours.</em></h2>
             <div className="studio-note">
-              <p>Citra Anugerah is an interior design and build studio focused on creating thoughtful spaces.</p>
-              <span>More about the studio coming soon.</span>
+              <p>Citra Anugerah is an interior design and build studio creating thoughtful spaces shaped around the people who live in them.</p>
+              <span>DESIGN · BUILD · DETAIL</span>
             </div>
           </div>
         </section>
 
         <footer id="contact">
-          <div className="section-line"><span>GET IN TOUCH</span><span>03</span></div>
+          <div className="section-line"><span>START A PROJECT</span><span>03</span></div>
           <div className="footer-main">
-            <h2>Have a space<br />in mind?</h2>
-            <a className="contact-link" href="mailto:">START A CONVERSATION <span>↗</span></a>
+            <h2>Let's make<br /><em>space for it.</em></h2>
+            <a className="contact-link" href="mailto:">GET IN TOUCH <span>↗</span></a>
           </div>
-          <div className="footer-bottom"><span>© {new Date().getFullYear()} CITRA ANUGERAH</span><a href="#top">BACK TO TOP ↑</a><span>DESIGNED WITH INTENTION.</span></div>
+          <div className="footer-bottom"><span>© {new Date().getFullYear()} CITRA ANUGERAH</span><a href="#top">BACK TO TOP ↑</a><span>INTERIOR DESIGN & BUILD</span></div>
         </footer>
       </main>
 
-      {active !== null && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${projects[active].name} project`} onClick={() => setActive(null)}>
-          <button className="lightbox-close" onClick={() => setActive(null)} aria-label="Close">CLOSE ×</button>
-          <button className="lightbox-arrow prev" onClick={(e) => { e.stopPropagation(); setActive((active - 1 + projects.length) % projects.length) }} aria-label="Previous project">←</button>
-          <figure onClick={(e) => e.stopPropagation()}>
-            <img src={`${base}images/${projects[active].image}`} alt={projects[active].name} />
-            <figcaption><span>{projects[active].name}</span><span>{projects[active].id} / 0{projects.length}</span></figcaption>
-          </figure>
-          <button className="lightbox-arrow next" onClick={(e) => { e.stopPropagation(); setActive((active + 1) % projects.length) }} aria-label="Next project">→</button>
+      {activeProject !== null && (
+        <div className="project-overlay" role="dialog" aria-modal="true" aria-label={projects[activeProject].title}>
+          <div className="project-panel">
+            <div className="project-panel-top">
+              <a className="panel-brand" href="#top">CA. <span>CITRA ANUGERAH</span></a>
+              <button className="panel-close" onClick={() => setActiveProject(null)}>CLOSE <b>×</b></button>
+            </div>
+            <div className="project-detail-heading">
+              <div>
+                <span className="detail-eyebrow">PROJECT {projects[activeProject].id} / {projects.length.toString().padStart(2, '0')}</span>
+                <h2>{projects[activeProject].title}</h2>
+              </div>
+              <p>{projects[activeProject].description}</p>
+            </div>
+            <div className="project-facts">
+              <span>{projects[activeProject].category}</span>
+              <span>{projects[activeProject].location}</span>
+              <span>{projects[activeProject].year}</span>
+              <span>{projects[activeProject].images.length} PHOTOGRAPHS</span>
+            </div>
+            <div className="detail-gallery">
+              {projects[activeProject].images.map((photo, index) => (
+                <figure className={index === 0 ? 'detail-photo detail-photo-lead' : 'detail-photo'} key={photo.src}>
+                  <img src={`${base}images/${photo.src}`} alt={`${projects[activeProject].title} — ${photo.label}`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                  <figcaption><span>{photo.label}</span><span>{String(index + 1).padStart(2, '0')} / {String(projects[activeProject].images.length).padStart(2, '0')}</span></figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="project-switch">
+              <button onClick={() => setActiveProject((activeProject - 1 + projects.length) % projects.length)}>← PREVIOUS PROJECT</button>
+              <button onClick={() => setActiveProject((activeProject + 1) % projects.length)}>NEXT PROJECT →</button>
+            </div>
+          </div>
         </div>
       )}
     </>

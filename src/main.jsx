@@ -122,8 +122,9 @@ function App() {
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? 'CLOSE −' : 'MENU +'}</button>
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
           <a href="#work" onClick={closeMenu}>WORK <span>01</span></a>
-          <a href="#studio" onClick={closeMenu}>STUDIO <span>02</span></a>
-          <a href="#contact" onClick={closeMenu}>CONTACT <span>03</span></a>
+          <a href="#clients" onClick={closeMenu}>CLIENTS <span>02</span></a>
+          <a href="#studio" onClick={closeMenu}>STUDIO <span>03</span></a>
+          <a href="#contact" onClick={closeMenu}>CONTACT <span>04</span></a>
         </nav>
       </header>
 
@@ -160,6 +161,20 @@ function App() {
                 </div>
               </button>
             ))}
+          </div>
+        </section>
+
+        <section className="clients" id="clients">
+          <div className="section-line"><span>SELECTED ORGANIZATIONS</span><span>02</span></div>
+          <div className="clients-intro" data-reveal>
+            <h2>Built on<br /><em>trusted relationships.</em></h2>
+            <p>A selection of organizations we've had the opportunity to work with across different projects and industries.</p>
+          </div>
+          <div className="client-list" data-reveal>
+            {['AIRNAV INDONESIA', 'PLN', 'JASA MARGA', 'BANK MANDIRI', 'TELKOMSEL', 'ASTON HOTEL', 'HARLEY-DAVIDSON', 'FRONT ONE HOTEL'].map((name, index) => (
+              <div className="client-name" key={name}><span>{String(index + 1).padStart(2, '0')}</span><strong>{name}</strong></div>
+            ))}
+            <div className="client-more">AND MANY MORE</div>
           </div>
         </section>
 

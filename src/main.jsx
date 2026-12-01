@@ -165,16 +165,18 @@ function App() {
         </section>
 
         <section className="clients" id="clients">
-          <div className="section-line"><span>SELECTED ORGANIZATIONS</span><span>02</span></div>
-          <div className="clients-intro" data-reveal>
-            <h2>Built on<br /><em>trusted relationships.</em></h2>
-            <p>A selection of organizations we've had the opportunity to work with across different projects and industries.</p>
-          </div>
-          <div className="client-list" data-reveal>
-            {['AIRNAV INDONESIA', 'PLN', 'JASA MARGA', 'BANK MANDIRI', 'TELKOMSEL', 'ASTON HOTEL', 'HARLEY-DAVIDSON', 'FRONT ONE HOTEL'].map((name, index) => (
-              <div className="client-name" key={name}><span>{String(index + 1).padStart(2, '0')}</span><strong>{name}</strong></div>
-            ))}
-            <div className="client-more">AND MANY MORE</div>
+          <div className="clients-inner">
+            <div className="clients-topline"><span>SELECTED ORGANIZATIONS</span><span>02 — COLLABORATIONS</span></div>
+            <div className="clients-intro" data-reveal>
+              <h2>Good work is<br /><em>built together.</em></h2>
+              <p>A selection of organizations we've had the opportunity to work alongside across different projects and industries.</p>
+            </div>
+            <div className="client-list" data-reveal>
+              {['AIRNAV INDONESIA', 'PLN', 'JASA MARGA', 'BANK MANDIRI', 'TELKOMSEL', 'ASTON HOTEL', 'HARLEY-DAVIDSON', 'FRONT ONE HOTEL'].map((name, index) => (
+                <div className="client-name" key={name}><span>{String(index + 1).padStart(2, '0')}</span><strong>{name}</strong></div>
+              ))}
+            </div>
+            <div className="clients-footnote"><span>A FEW OF THE ORGANIZATIONS</span><span>AND OTHERS ALONG THE WAY ↗</span></div>
           </div>
         </section>
 

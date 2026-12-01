@@ -1,0 +1,6 @@
+Copy your existing project photos into this folder. The website currently expects:
+living-room.jpg
+kitchen.jpg
+main-bedroom.jpg
+kamar-anak.jpg
+bathroom.jpg

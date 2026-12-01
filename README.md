@@ -1,24 +1,19 @@
-# Citra Anugerah — React website
+# Citra Anugerah — Minimal Portfolio
 
-A responsive editorial-style website built with React + Vite, deployed to GitHub Pages at
-`https://ptpariury03.github.io/citraanugerah/`.
+A minimal, image-first React + Vite portfolio for GitHub Pages.
 
-## Folder structure (must look exactly like this at the repo root)
+## Before publishing
 
-```
-.github/workflows/deploy.yml
-public/images/            <- your 5 project photos (kamar-anak.jpg, living-room.jpg, main-bedroom.jpg, kitchen.jpg, bathroom.jpg)
-src/main.jsx
-src/styles.css
-.gitignore
-index.html
-package.json
-package-lock.json
-vite.config.js
-README.md
-```
-
-File names are case-sensitive on GitHub Pages: `Kitchen.JPG` will NOT load if the code asks for `kitchen.jpg`.
+1. Keep your existing project photos in `public/images/`.
+2. The current code expects these filenames:
+   - `living-room.jpg`
+   - `kitchen.jpg`
+   - `main-bedroom.jpg`
+   - `kamar-anak.jpg`
+   - `bathroom.jpg`
+3. Add your logo later as `public/logo.svg`. Until then, the site automatically displays a simple text mark.
+4. Update the email link in `src/main.jsx` when you have the correct contact email.
+5. Edit project names and filenames in the `projects` array in `src/main.jsx`.
 
 ## Run locally
 
@@ -27,21 +22,14 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173/citraanugerah/ (the `/citraanugerah/` part is required because of `base` in `vite.config.js`).
+## Build
 
-Production build check: `npm run build`
+```bash
+npm run build
+```
 
-## Deploy to GitHub Pages
+## GitHub Pages
 
-1. Upload everything in this folder to the root of the `citraanugerah` repository (including the hidden `.github` and `.gitignore`), and commit to `main`.
-2. In GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-3. Open the **Actions** tab and wait for "Deploy React site to GitHub Pages" to turn green.
-4. Visit `https://ptpariury03.github.io/citraanugerah/`.
-
-If you change the repository name or use a custom domain, update `base` in `vite.config.js`.
-
-## Updating content
-
-- Project titles and image paths: the `projects` array at the top of `src/main.jsx`.
-- Studio copy, services, process steps, email and location: components in the same file.
-- Replace the placeholder email `hello@citraanugerah.co.id` with a real, working address before publishing.
+The Vite base path is configured for `https://ptpariury03.github.io/citraanugerah/`.
+The included GitHub Actions workflow builds and deploys on every push to `main`.
+In GitHub repository Settings → Pages, set the build and deployment source to **GitHub Actions**.

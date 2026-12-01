@@ -1,0 +1,7 @@
+Put your 5 project photos in this folder with EXACTLY these names (lowercase, .jpg):
+kamar-anak.jpg
+living-room.jpg
+main-bedroom.jpg
+kitchen.jpg
+bathroom.jpg
+Tip: resize each to ~1600px wide before uploading so the site loads fast.

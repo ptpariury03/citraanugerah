@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 
@@ -59,15 +59,49 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [logoReady, setLogoReady] = useState(true)
   const [introDone, setIntroDone] = useState(false)
+  const [projectClosing, setProjectClosing] = useState(false)
+  const closeTimer = useRef(null)
+  const touchStart = useRef(null)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntroDone(true), 1050)
+    const timer = window.setTimeout(() => setIntroDone(true), 2600)
     return () => window.clearTimeout(timer)
   }, [])
 
+  const openProject = (index) => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current)
+    setProjectClosing(false)
+    setActiveProject(index)
+    window.history.pushState({ projectViewer: true }, '', '#project')
+  }
+
+  const closeProject = (fromHistory = false) => {
+    if (activeProject === null || projectClosing) return
+    if (!fromHistory && window.history.state?.projectViewer) window.history.back()
+    setProjectClosing(true)
+    closeTimer.current = window.setTimeout(() => {
+      setActiveProject(null)
+      setProjectClosing(false)
+    }, 650)
+  }
+
+  const handlePanelTouchStart = (event) => {
+    const touch = event.touches[0]
+    touchStart.current = { x: touch.clientX, y: touch.clientY }
+  }
+
+  const handlePanelTouchEnd = (event) => {
+    if (!touchStart.current) return
+    const touch = event.changedTouches[0]
+    const deltaY = touch.clientY - touchStart.current.y
+    const deltaX = Math.abs(touch.clientX - touchStart.current.x)
+    if (touchStart.current.y < 115 && deltaY > 85 && deltaY > deltaX * 1.2) closeProject()
+    touchStart.current = null
+  }
+
   useEffect(() => {
     const onKey = (event) => {
-      if (event.key === 'Escape') setActiveProject(null)
+      if (event.key === 'Escape') closeProject()
       if (activeProject !== null && event.key === 'ArrowRight') {
         setActiveProject((activeProject + 1) % projects.length)
       }
@@ -75,13 +109,18 @@ function App() {
         setActiveProject((activeProject - 1 + projects.length) % projects.length)
       }
     }
+    const onPopState = () => {
+      if (activeProject !== null) closeProject(true)
+    }
     window.addEventListener('keydown', onKey)
+    window.addEventListener('popstate', onPopState)
     document.body.style.overflow = activeProject !== null ? 'hidden' : ''
     return () => {
       window.removeEventListener('keydown', onKey)
+      window.removeEventListener('popstate', onPopState)
       document.body.style.overflow = ''
     }
-  }, [activeProject])
+  }, [activeProject, projectClosing])
 
   useEffect(() => {
     const nodes = document.querySelectorAll('[data-reveal]')
@@ -149,7 +188,7 @@ function App() {
           <div className="section-line"><span>SELECTED PROJECTS</span><span>0{projects.length} PROJECTS</span></div>
           <div className="project-grid">
             {projects.map((project, index) => (
-              <button className={`project project-${index + 1}`} key={project.id} onClick={() => setActiveProject(index)} data-reveal>
+              <button className={`project project-${index + 1}`} key={project.id} onClick={() => openProject(index)} data-reveal>
                 <div className="project-image-wrap">
                   <img src={`${base}images/${project.cover}`} alt={project.title} loading="lazy" decoding="async" />
                   <span className="project-open">EXPLORE PROJECT <b>↗</b></span>
@@ -202,11 +241,11 @@ function App() {
       </main>
 
       {activeProject !== null && (
-        <div className="project-overlay" role="dialog" aria-modal="true" aria-label={projects[activeProject].title}>
-          <div className="project-panel">
+        <div className={`project-overlay${projectClosing ? ' project-overlay-closing' : ''}`} role="dialog" aria-modal="true" aria-label={projects[activeProject].title}>
+          <div className="project-panel" onTouchStart={handlePanelTouchStart} onTouchEnd={handlePanelTouchEnd}>
             <div className="project-panel-top">
               <a className="panel-brand" href="#top">CA. <span>CITRA ANUGERAH</span></a>
-              <button className="panel-close" onClick={() => setActiveProject(null)}>CLOSE <b>×</b></button>
+              <button className="panel-close" onClick={() => closeProject()}>CLOSE <b>×</b></button>
             </div>
             <div className="project-detail-heading">
               <div>

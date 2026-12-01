@@ -12,24 +12,24 @@ const projects = [
     category: 'RESIDENTIAL',
     year: '2026',
     location: 'INDONESIA',
-    cover: 'project1/living-room.jpg',
+    cover: 'project-01/living-room.webp',
     description: 'A complete residential interior, brought together through a considered approach to space, material and everyday living.',
     images: [
-      { src: 'project1/living-room.jpg', label: 'Living room' },
-      { src: 'project1/kitchen.jpg', label: 'Kitchen' },
-      { src: 'project1/main-bedroom.jpg', label: 'Main bedroom' },
-      { src: 'project1/kamar-anak.jpg', label: 'Children’s room' },
-      { src: 'project1/bathroom.jpg', label: 'Bathroom' },
+      { src: 'project-01/living-room.webp', label: 'Living room' },
+      { src: 'project-01/kitchen.webp', label: 'Kitchen' },
+      { src: 'project-01/main-bedroom.webp', label: 'Main bedroom' },
+      { src: 'project-01/kamar-anak.webp', label: 'Children’s room' },
+      { src: 'project-01/bathroom.webp', label: 'Bathroom' },
     ],
   },
   {
     id: '02',
-    title: 'Project 02',
+    title: 'Quiet Forms',
     category: 'INTERIOR DESIGN & BUILD',
     year: '2026',
     location: 'INDONESIA',
     cover: 'project-02/2-1.webp',
-    description: 'A closer look at the spaces, details and material choices behind this project.',
+    description: 'A calm composition of form, texture and light. This project explores how thoughtful planning and a restrained material palette can bring clarity to everyday spaces.',
     images: [
       { src: 'project-02/2-1.webp', label: 'View 01' },
       { src: 'project-02/2-2.webp', label: 'View 02' },
@@ -39,12 +39,12 @@ const projects = [
   },
   {
     id: '03',
-    title: 'Project 03',
+    title: 'The Everyday Edit',
     category: 'INTERIOR DESIGN & BUILD',
     year: '2026',
     location: 'INDONESIA',
     cover: 'project-03/3-1.webp',
-    description: 'A closer look at the spaces, details and material choices behind this project.',
+    description: 'Designed around the rhythm of daily life, this interior balances practical details with warm finishes and a quietly confident character.',
     images: [
       { src: 'project-03/3-1.webp', label: 'View 01' },
       { src: 'project-03/3-2.webp', label: 'View 02' },
@@ -107,9 +107,10 @@ function App() {
     <>
       <div className={introDone ? 'opening opening-out' : 'opening'} aria-hidden="true">
         <div className="opening-inner">
+          <img className="opening-logo" src={`${base}images/logo.svg`} alt="Citra Anugerah" />
           <span className="opening-kicker">INTERIOR DESIGN & BUILD</span>
-          <span className="opening-name">CITRA ANUGERAH</span>
           <span className="opening-line" />
+          <span className="opening-caption">SPACES SHAPED AROUND LIVING · INDONESIA</span>
         </div>
       </div>
 
@@ -138,7 +139,7 @@ function App() {
             <a href="#work" className="scroll-cue"><span className="scroll-dot" /> SCROLL TO EXPLORE</a>
           </div>
           <div className="hero-image" data-reveal>
-            <img src={`${base}images/project1/living-room.jpg`} alt="Citra Anugerah residential interior" fetchPriority="high" />
+            <img src={`${base}images/project-01/living-room.webp`} alt="Citra Anugerah residential interior" fetchPriority="high" />
             <span>SELECTED WORK — 2026</span>
           </div>
         </section>
@@ -177,9 +178,9 @@ function App() {
           <div className="section-line"><span>START A PROJECT</span><span>03</span></div>
           <div className="footer-main">
             <h2>Let's make<br /><em>space for it.</em></h2>
-            <a className="contact-link" href="mailto:">GET IN TOUCH <span>↗</span></a>
+            <div className="contact-actions"><a className="contact-link" href="mailto:patrickpariury@gmail.com">EMAIL US <span>↗</span></a><a className="contact-link" href="https://wa.me/628970831136" target="_blank" rel="noreferrer">WHATSAPP <span>↗</span></a></div>
           </div>
-          <div className="footer-bottom"><span>© {new Date().getFullYear()} CITRA ANUGERAH</span><a href="#top">BACK TO TOP ↑</a><span>INTERIOR DESIGN & BUILD</span></div>
+          <div className="footer-bottom"><span>© {new Date().getFullYear()} CITRA ANUGERAH</span><a href="mailto:patrickpariury@gmail.com">PATRICKPARIURY@GMAIL.COM</a><a href="https://wa.me/628970831136" target="_blank" rel="noreferrer">+62 897-0831-1136</a><a href="#top">BACK TO TOP ↑</a></div>
         </footer>
       </main>
 

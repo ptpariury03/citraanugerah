@@ -64,7 +64,7 @@ function App() {
   const touchStart = useRef(null)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntroDone(true), 2600)
+    const timer = window.setTimeout(() => setIntroDone(true), 3200)
     return () => window.clearTimeout(timer)
   }, [])
 
@@ -168,19 +168,20 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="hero">
+        <section className="hero hero-image-first">
           <div className="hero-meta"><span>INDEPENDENT INTERIOR DESIGN & BUILD</span><span>INDONESIA · EST. —</span></div>
-          <div className="hero-title-wrap">
-            <p className="hero-index">SPACES SHAPED AROUND LIVING</p>
-            <h1>Making room<br /><em>for living.</em></h1>
+          <div className="hero-image" data-reveal>
+            <img src={`${base}images/project-01/living-room.webp`} alt="Citra Anugerah residential interior" fetchPriority="high" />
+            <div className="hero-image-shade" />
+            <div className="hero-title-wrap">
+              <p className="hero-index">SPACES SHAPED AROUND LIVING</p>
+              <h1>Making room<br /><em>for living.</em></h1>
+            </div>
+            <span className="hero-image-label">SELECTED WORK — 2026</span>
           </div>
           <div className="hero-bottom">
             <p>Thoughtful interiors.<br />Considered down to the detail.</p>
             <a href="#work" className="scroll-cue"><span className="scroll-dot" /> SCROLL TO EXPLORE</a>
-          </div>
-          <div className="hero-image" data-reveal>
-            <img src={`${base}images/project-01/living-room.webp`} alt="Citra Anugerah residential interior" fetchPriority="high" />
-            <span>SELECTED WORK — 2026</span>
           </div>
         </section>
 
